@@ -2,13 +2,14 @@
 
 # Mounim Khodji
 
-### Cybersécurité · SOC · Développement Django / Python
+### Cybersécurité · SOC · Pentest · Développement Django / Python
 
 **Étudiant ingénieur en informatique et réseaux — option Cybersécurité & Réseaux — EMSI, Casablanca**
 
 [![GitHub](https://img.shields.io/badge/GitHub-abdelkhodji--byte-181717?logo=github&logoColor=white)](https://github.com/abdelkhodji-byte)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Nmap](https://img.shields.io/badge/Nmap-Pentest-0B6E4F?logo=nmap&logoColor=white)](https://nmap.org/)
 [![Chart.js](https://img.shields.io/badge/Chart.js-4.4-F38B2C?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
 [![WeasyPrint](https://img.shields.io/badge/PDF-WeasyPrint-FF7F50)](https://weasyprint.org/)
 
@@ -18,20 +19,24 @@
 
 ## À propos
 
-Je conçois des applications web de **supervision de sécurité** qui couvrent tout le cycle de vie d'un événement : ingestion des journaux, détection par règles, gestion des alertes, traitement des incidents, simulation d'attaques et reporting.
+Je conçois des applications web de **supervision de sécurité** et d'**automatisation des tests d'intrusion**. Mes projets couvrent le cycle complet d'un événement de sécurité : collecte et analyse des journaux, détection par règles, gestion des alertes et incidents, scans réseau, génération de rapports et assistance par intelligence artificielle.
 
-Mon projet de fin d'année, réalisé au sein de **UTMS**, a donné lieu à une plateforme SOC complète développée avec **Django**, validée par **20 tests fonctionnels conformes à 100 %** et documentée par 9 captures d'écran.
+Deux projets académiques majeurs sont présentés ci-dessous :
+
+1. **SOC Platform** — plateforme de supervision et de traitement des incidents, réalisée en stage chez UTMS.
+2. **CyberScan** — plateforme de pentest et d'analyse de vulnérabilités intégrant Nmap et un assistant IA.
 
 ## Compétences mises en pratique
 
-- Architecture Django MVT et organisation modulaire en applications spécialisées
+- Architecture Django MVT / DRF et organisation modulaire
 - Modélisation de données avec l'ORM Django
-- Détection d'intrusions par règles et corrélation temporelle
-- Algorithme de fenêtre glissante et déduplication des alertes
+- Détection d'intrusions par règles, corrélation temporelle et déduplication
 - Workflow opérationnel alerte → incident avec traçabilité
-- Tableaux de bord KPI avec Chart.js et interface SOC en mode sombre
-- Génération de rapports PDF/HTML avec WeasyPrint
-- Sécurisation Django : authentification, CSRF, validation des formulaires et contrôle d'accès
+- Scans réseau Nmap, modules avancés et analyse des résultats
+- Tableaux de bord KPI avec Chart.js et interfaces SOC en mode sombre
+- Génération de rapports PDF/HTML
+- Authentification, CSRF, validation des formulaires et contrôle d'accès
+- Intégration d'assistants IA pour l'interprétation des résultats
 - Tests fonctionnels et documentation technique
 
 ---
@@ -44,7 +49,7 @@ Mon projet de fin d'année, réalisé au sein de **UTMS**, a donné lieu à une 
 
 ![Tableau de bord SOC Platform](docs/images/dashboard.png)
 
-[**Rapport de projet PDF**](docs/reports/rapport_soc_platform.pdf) · [**Rapport de soutenance**](https://github.com/abdelkhodji-byte/abdelkhodji-byte/tree/main/docs/reports)
+[**Rapport de projet PDF**](docs/reports/rapport_soc_platform.pdf)
 
 SOC Platform est une plateforme Django destinée aux équipes opérationnelles chargées de surveiller, détecter et traiter les incidents de sécurité. Elle suit un événement depuis son import jusqu'à sa transformation éventuelle en incident, avec conservation des preuves et des actions d'investigation.
 
@@ -64,8 +69,6 @@ SOC Platform est une plateforme Django destinée aux équipes opérationnelles c
 
 ### Moteur de détection
 
-Cinq règles couvrent les scénarios les plus fréquents :
-
 | Règle | Scénario | Condition |
 |---|---|---|
 | `RULE-001` | SSH Brute Force | ≥ 5 échecs SSH depuis la même IP en 10 minutes |
@@ -76,7 +79,7 @@ Cinq règles couvrent les scénarios les plus fréquents :
 
 Le moteur applique une **fenêtre glissante temporelle** et une **déduplication** pour limiter les alertes redondantes. Une alerte peut être classée faux positif ou escaladée en incident, avec protection contre les doublons.
 
-### Résultats de validation
+### Résultats
 
 - **20 tests fonctionnels réalisés**
 - **20 tests conformes — 100 %**
@@ -87,83 +90,92 @@ Le moteur applique une **fenêtre glissante temporelle** et une **déduplication
 
 ### Stack
 
-`Python 3.12` · `Django 5.2` · `SQLite` · `PostgreSQL (production envisagée)` · `Chart.js 4.4` · `WeasyPrint` · `HTML/CSS/JavaScript` · `Git` · `VS Code`
+`Python 3.12` · `Django 5.2` · `SQLite` · `PostgreSQL (production envisagée)` · `Chart.js 4.4` · `WeasyPrint` · `HTML/CSS/JavaScript` · `Git`
 
-### Améliorations futures
+### Galerie SOC Platform
 
-- Agents de collecte temps réel : syslog, agents réseau
-- Corrélation multi-sources de type SIEM
-- Authentification multi-facteurs
-- Migration vers une architecture microservices
-- Enrichissement des règles avec IOC et threat intelligence
+![Authentification SOC](docs/images/login.png)
 
----
+![Alertes SOC](docs/images/alerts.png)
 
-## Galerie — SOC Platform
+![Détail d'une alerte SOC](docs/images/alertdetail.png)
 
-### Authentification
+![Incidents SOC](docs/images/incident.png)
 
-![Connexion SOC Platform](docs/images/login.png)
-
-### Tableau de bord
-
-![KPI et graphiques](docs/images/dashboard.png)
-
-*KPI, tendance des alertes, incidents ouverts, assets supervisés, règles actives et types d'événements.*
-
-### Alertes
-
-![Liste des alertes](docs/images/alerts.png)
-
-*Filtrage par sévérité et statut, type d'alerte, IP source et état d'investigation.*
-
-![Détail d'une alerte](docs/images/alertdetail.png)
-
-*Preuves corrélées, règle déclenchée, sévérité, adresse IP et actions de traitement.*
-
-### Incidents
-
-![Gestion des incidents](docs/images/incident.png)
-
-*Workflow d'investigation, sévérité, statut et suivi des incidents.*
-
-### Assets supervisés
-
-![Inventaire des assets](docs/images/assets.png)
-
-*Équipements supervisés, adresses IP, systèmes d'exploitation, types et statuts.*
-
-### Import de journaux
+![Assets supervisés](docs/images/assets.png)
 
 ![Import de journaux](docs/images/import.png)
 
-*Import de fichiers de logs structurés et Normalisation des événements.*
-
-### Simulations d'attaques
-
 ![Simulations d'attaques](docs/images/simul.png)
 
-*Scénarios SSH Brute Force, Port Scan, Critical Event, Resource Probing, historique et alertes générées.*
-
-### Reporting
-
-![Génération de rapport](docs/images/report.png)
-
-*KPI, répartition des alertes, incidents et export PDF.*
+![Reporting SOC](docs/images/report.png)
 
 ---
 
-## Projet secondaire — Network Security Scanner
+## Deuxième projet — CyberScan
 
-### Plateforme Django/DRF de reconnaissance réseau modulaire
+### Plateforme intelligente de pentest et d'analyse de vulnérabilités
 
-[**Voir le repository GitHub**](https://github.com/abdelkhodji-byte/network-security-scanner)
+**Projet de fin d'année — EMSI — soutenu le 23 juin 2026**  
+**Co-réalisé avec Koaouthar Mohamed — encadrant : M. Zouhair Chiba**
 
-![Modules de reconnaissance](docs/images/recon_modules.png)
+![Dashboard CyberScan](docs/images/cyberscan_dashboard.jpeg)
 
-Plateforme de scans réseau autorisés avec validation IPv4/CIDR, modules modulaires Nmap/WhatWeb/Nuclei, historique des scans, alertes de risque, rapports PDF/HTML et chatbot d'assistance à la sécurité.
+[**Rapport de projet DOCX**](docs/reports/rapport_pfa_cyberscan.docx) · [**Repository GitHub**](https://github.com/abdelkhodji-byte/network-security-scanner)
 
-**Stack :** Python, Django 5, Django REST Framework, SQLite, Nmap, WhatWeb, Nuclei, ReportLab, Chart.js et Groq API.
+CyberScan automatise les opérations de scan réseau et d'analyse de vulnérabilités. La plateforme centralise les résultats dans un tableau de bord interactif, conserve l'historique des scans, génère des rapports détaillés et intègre un assistant IA pour aider à interpréter les findings.
+
+### Objectifs
+
+- Centraliser les tests d'intrusion dans une interface web
+- Automatiser les scans Nmap et l'analyse des résultats
+- Visualiser les vulnérabilités et les risques via un dashboard
+- Générer automatiquement des rapports PDF/HTML
+- Accompagner l'utilisateur avec un assistant intelligent
+- Fournir un historique des analyses et une gestion des rôles
+
+### Fonctionnalités principales
+
+- Authentification sécurisée et gestion des rôles
+- Lancement de scans réseau Nmap avec choix du type de scan et de la cible
+- Modules de reconnaissance : découverte d'hôtes, caméras IP, SMB, RDP, bases de données, serveurs web, imprimantes, SSH et Telnet
+- Détection d'activité suspecte et alertes IDS
+- Analyse des ports, services, versions, CVE et niveaux de risque
+- Historique des scans et statistiques
+- Génération automatique de rapports PDF/HTML
+- Assistant IA pour interpréter les résultats et proposer des recommandations
+
+### Architecture et technologie
+
+![Architecture logicielle CyberScan](docs/images/cyberscan_architecture.png)
+
+![Architecture matérielle CyberScan](docs/images/cyberscan_deployment.png)
+
+**Stack documentée dans le rapport :** Django, Django REST Framework, PostgreSQL, Nmap, Metasploit Framework, Parrot OS, LLM/OpenAI, HTML5, CSS3, JavaScript, Bootstrap, Chart.js et Git.
+
+**Implémentation GitHub associée :** Django, Django REST Framework, SQLite, Nmap, ReportLab et Groq API.
+
+> Les outils de pentest ne doivent être utilisés que sur des systèmes et réseaux possédés ou explicitement autorisés.
+
+### Validation
+
+Les 7 cas de test fonctionnels du rapport sont conformes : connexion, création de compte, scan Nmap, rapport PDF, chatbot IA, historique et déconnexion.
+
+### Perspectives
+
+- Scans planifiés quotidiennement, hebdomadairement ou mensuellement
+- Assistant IA avancé avec recommandations de remédiation
+- Alertes en temps réel par e-mail et SMS
+- Intégration d'OpenVAS, Metasploit et de modèles de machine learning
+- Monitoring continu, déploiement cloud et application mobile
+
+### Galerie CyberScan
+
+![Connexion CyberScan](docs/images/cyberscan_login.jpeg)
+
+![Modules de reconnaissance CyberScan](docs/images/cyberscan_recon.jpeg)
+
+![Assistant IA CyberScan](docs/images/cyberscan_ai_assistant.png)
 
 ---
 
