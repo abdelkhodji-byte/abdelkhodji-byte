@@ -49,8 +49,6 @@ Deux projets académiques majeurs sont présentés ci-dessous :
 
 ![Tableau de bord SOC Platform](docs/images/dashboard.png)
 
-[**Rapport de projet PDF**](docs/reports/rapport_soc_platform.pdf)
-
 SOC Platform est une plateforme Django destinée aux équipes opérationnelles chargées de surveiller, détecter et traiter les incidents de sécurité. Elle suit un événement depuis son import jusqu'à sa transformation éventuelle en incident, avec conservation des preuves et des actions d'investigation.
 
 ### Modules développés
@@ -121,7 +119,7 @@ Le moteur applique une **fenêtre glissante temporelle** et une **déduplication
 
 ![Dashboard CyberScan](docs/images/cyberscan_dashboard.jpeg)
 
-[**Rapport de projet DOCX**](docs/reports/rapport_pfa_cyberscan.docx) · [**Repository GitHub**](https://github.com/abdelkhodji-byte/network-security-scanner)
+[**Repository GitHub**](https://github.com/abdelkhodji-byte/network-security-scanner)
 
 CyberScan automatise les opérations de scan réseau et d'analyse de vulnérabilités. La plateforme centralise les résultats dans un tableau de bord interactif, conserve l'historique des scans, génère des rapports détaillés et intègre un assistant IA pour aider à interpréter les findings.
 
