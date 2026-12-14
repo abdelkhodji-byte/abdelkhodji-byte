@@ -184,10 +184,3 @@ Les 7 cas de test fonctionnels du rapport sont conformes : connexion, création 
 - GitHub : [@abdelkhodji-byte](https://github.com/abdelkhodji-byte)
 - Email : [abdel.khodji@gmail.com](mailto:abdel.khodji@gmail.com)
 
----
-
-<div align="center">
-
-*Portfolio maintenu avec soin. De nouveaux projets seront ajoutés au fil des réalisations.*
-
-</div>
